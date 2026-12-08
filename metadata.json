@@ -1,0 +1,6 @@
+{
+  "name": "UNIVERSE – Intelligent University Knowledge Base",
+  "description": "An academic Knowledge Representation and Reasoning (KRR) platform with structured predicate facts, forward and backward chaining inference engines, natural-language querying, explainable proof visualization, and an interactive university knowledge graph.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

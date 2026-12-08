@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public-safe user profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII document for authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Trusted administrator grant record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "University student entity with AES-256-GCM encrypted email.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "encryptedEmail": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "emailMasked": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "yearOfStudy": { "type": "number" },
+        "semester": { "type": "number" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "fullName", "encryptedEmail", "emailMasked", "departmentId", "departmentName", "yearOfStudy", "semester", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Faculty": {
+      "title": "Faculty",
+      "description": "University faculty member with AES-256-GCM encrypted email.",
+      "type": "object",
+      "properties": {
+        "facultyId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "encryptedEmail": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "emailMasked": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "designation": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "specialization": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["facultyId", "fullName", "encryptedEmail", "emailMasked", "departmentId", "departmentName", "designation", "specialization", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Academic department in the university.",
+      "type": "object",
+      "properties": {
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "departmentHeadId": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "departmentHeadName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["departmentId", "departmentName", "departmentHeadId", "departmentHeadName", "description", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Academic course offered by a department.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "courseCode": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "credits": { "type": "number" },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "assignedFacultyId": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "assignedFacultyName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseName", "courseCode", "credits", "departmentId", "departmentName", "assignedFacultyId", "assignedFacultyName", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Fact": {
+      "title": "Fact",
+      "description": "Structured logical predicate fact stored in the knowledge base.",
+      "type": "object",
+      "properties": {
+        "predicate": { "type": "string", "enum": ["belongs_to", "teaches", "enrolled_in", "offers", "heads", "assigned_to"] },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "objectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "objectLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "sourceEntity": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["predicate", "subjectId", "subjectLabel", "objectId", "objectLabel", "category", "sourceEntity", "ownerId", "createdAt"]
+    },
+    "InferenceRule": {
+      "title": "InferenceRule",
+      "description": "Logical IF-THEN inference rule for forward and backward chaining.",
+      "type": "object",
+      "properties": {
+        "ruleCode": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "conditions": { "type": "array" },
+        "conclusion": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "enabled": { "type": "boolean" },
+        "isSystemDefault": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ruleCode", "name", "description", "conditions", "conclusion", "enabled", "isSystemDefault", "ownerId", "createdAt", "updatedAt"]
+    },
+    "QueryHistoryItem": {
+      "title": "QueryHistoryItem",
+      "description": "Executed natural language query and explainable reasoning summary.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "structuredQuery": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "answer": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["answered", "insufficient_knowledge", "ambiguous"] },
+        "reasoningMode": { "type": "string", "enum": ["forward", "backward", "direct"] },
+        "supportingFactCount": { "type": "number" },
+        "appliedRuleCount": { "type": "number" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "structuredQuery", "answer", "status", "reasoningMode", "supportingFactCount", "appliedRuleCount", "ownerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public-safe user profile storing display name and RBAC role."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner/admin isolated PII subcollection storing user email."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Trusted admin role grant registry."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "University student records scoped by ownerId."
+    },
+    "/faculty/{facultyId}": {
+      "schema": { "$ref": "#/entities/Faculty" },
+      "description": "University faculty records scoped by ownerId."
+    },
+    "/departments/{departmentId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "University department records scoped by ownerId."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "University course records scoped by ownerId."
+    },
+    "/facts/{factId}": {
+      "schema": { "$ref": "#/entities/Fact" },
+      "description": "Stored predicate facts in the knowledge base."
+    },
+    "/inference_rules/{ruleId}": {
+      "schema": { "$ref": "#/entities/InferenceRule" },
+      "description": "Logical inference rules managed by administrators and users."
+    },
+    "/query_history/{queryId}": {
+      "schema": { "$ref": "#/entities/QueryHistoryItem" },
+      "description": "Executed natural-language query logs."
+    }
+  }
+}
